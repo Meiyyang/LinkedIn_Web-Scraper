@@ -1,15 +1,31 @@
-# LinkedIn_Web-Scraper
-Scrape LinkedIn posts and content based on keywords.
-It can also scrape content on the basis of tags.
-Scrape LinkedIn posts and content based on keywords and tags.
-<br>
-This web scraping software may directly access the World Wide Web using the Hypertext Transfer Protocol or a web browser.
-<br>
+# LinkedIn Post Scraper, Summarizer, and Emailer
 
-![alt](https://github.com/aniketgupta1902/LinkedIn_Web-Scraper/blob/master/linkedin%20webscrapper.PNG)
-![alt](https://wizardsourcer.com/wp-content/uploads/2021/03/Scraping-LinkedIn-.png)
-<br>
-Please see config.txt for full details and usage instructions.
+This tool logs into LinkedIn, fetches recent posts from a specified profile, summarizes them with OpenAI, generates keywords, and emails the results.
 
- - Feel free to contribute to this project.
- _ Enjoy opensource!
+## Setup
+
+1. Create and fill a `.env` file (see `.env.example`). Prefer using `LINKEDIN_LI_AT_COOKIE` to avoid automated login. Get `li_at` from your browser's cookies for `www.linkedin.com`.
+2. Install dependencies:
+
+```bash
+pip install -r requirements.txt
+python -m playwright install --with-deps
+```
+
+## Usage
+
+```bash
+python -m app.cli
+```
+
+Environment variables control behavior. Required:
+- `TARGET_PROFILE_URL`
+- `OPENAI_API_KEY`
+- Email settings: `SMTP_HOST`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `EMAIL_FROM`, `EMAIL_TO`
+- One of: `LINKEDIN_LI_AT_COOKIE` or (`LINKEDIN_EMAIL` + `LINKEDIN_PASSWORD`)
+
+## Notes
+
+- Scraping LinkedIn may violate LinkedIn's Terms of Service; proceed at your own risk and ensure you comply with local laws and platform terms.
+- Use session cookie `li_at` from your authenticated browser to minimize friction.
+- This tool stores a small `state.json` to avoid duplicate emails for the same post.
