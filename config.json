@@ -1,0 +1,33 @@
+{
+  "linkedin": {
+    "email": "your_linkedin_email@example.com",
+    "password": "your_linkedin_password",
+    "target_profile_url": "https://www.linkedin.com/in/target-person-username/"
+  },
+  
+  "openai": {
+    "enabled": true,
+    "api_key": "your_openai_api_key_here",
+    "model": "gpt-3.5-turbo"
+  },
+  
+  "email": {
+    "enabled": true,
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "your_email@gmail.com",
+    "sender_password": "your_email_password_or_app_password",
+    "recipient_email": "recipient@example.com"
+  },
+  
+  "max_posts": 10,
+  
+  "_comments": {
+    "linkedin": "LinkedIn 登入憑證和目標用戶資訊",
+    "target_profile_url": "可以是用戶主頁 URL 或 /recent-activity/ 頁面",
+    "openai": "OpenAI API 設定，model 可選 gpt-3.5-turbo 或 gpt-4",
+    "email": "Gmail 使用 587 端口和 TLS；其他郵箱可能需要 465 端口和 SSL",
+    "gmail_note": "Gmail 需要使用應用專用密碼，而非一般密碼",
+    "max_posts": "要爬取的最大貼文數量"
+  }
+}
